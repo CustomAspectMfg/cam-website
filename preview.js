@@ -51,12 +51,14 @@ if (typeof dialog.showModal === "function") {
 
 const links = [...document.querySelectorAll("nav a")];
 const sections = links.map(link => document.querySelector(link.hash));
-const header = document.querySelector("header");
 function updateNavigation() {
   const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
   let active = 0;
   for (let i = 1; i < sections.length; i++) {
-    if (atBottom || sections[i].getBoundingClientRect().top <= header.offsetHeight + 2) active = i;
+    const top = sections[i].getBoundingClientRect().top;
+    if (top <= offset + 2 || (atBottom && window.scrollY > 0)) active = i;
+    if (atBottom && top >= offset - 2 && links[i].hash === location.hash) break;
   }
   links.forEach((link, i) => {
     if (active === i) link.setAttribute("aria-current", "location");
@@ -65,4 +67,5 @@ function updateNavigation() {
 }
 window.addEventListener("scroll", updateNavigation, { passive: true });
 window.addEventListener("resize", updateNavigation);
+window.addEventListener("hashchange", updateNavigation);
 updateNavigation();
