@@ -8,9 +8,27 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="A design preview from Custom Aspect Manufacturing. Explore early ideas for organizing driver bits, small parts and hand tools.">
   <title>Custom Aspect Manufacturing | Workshop concepts</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="images/CAM-favicon-light.svg" type="image/svg+xml">
+  <link rel="icon" sizes="16x16" href="images/CAM-favicon-light-16.png">
+  <link rel="icon" sizes="32x32" href="images/CAM-favicon-light-32.png">
+  <link rel="icon" sizes="48x48" href="images/CAM-favicon-light-48.png">
   <link rel="stylesheet" href="style.css">
   <script src="preview.js" defer></script>
+  <style>
+    #custom-prints { background:var(--ink); color:white; padding-block:clamp(44px,6vw,88px); overflow-wrap:anywhere }
+    #custom-prints .print-lead { font-size:1.15rem; max-width:64ch; margin:16px 0 34px }
+    .print-options { display:grid; grid-template-columns:1fr 1fr; gap:6vw }
+    .print-options > div { border-top:1px solid #636666; padding-top:22px; display:flex; flex-direction:column; align-items:start }
+    .print-options h3 { font:700 1.5rem/1.2 Barlow,Arial,sans-serif; margin:0 0 10px }
+    .print-options p { color:#e0e3e3; max-width:52ch; margin-bottom:24px; flex:1 }
+    .print-options .cta { margin:0; color:white; max-width:100%; white-space:normal }
+    .print-note { border-top:1px solid #636666; margin-top:34px; padding-top:20px; color:#d8dada; max-width:90ch }
+    .print-note a { color:white; text-decoration:underline }
+    #custom-prints a:focus-visible { outline:3px solid white; outline-offset:4px }
+    @media(max-width:1200px){.masthead nav {column-gap:16px}}
+    @media(max-width:760px){.print-options {grid-template-columns:1fr; gap:32px}.masthead nav {column-gap:6px;font-size:clamp(.85rem,3.6vw,1rem)}}
+    @media(max-width:370px){.masthead nav {display:grid;grid-template-columns:1fr 1fr}}
+  </style>
 </head>
 <body id="home">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -22,12 +40,16 @@
   <header>
     <div class="wrap masthead">
       <a class="brand" href="#home" aria-label="CAM — Custom Aspect Manufacturing home">
-        <img src="images/cam.png" width="1961" height="802" alt="Custom Aspect Manufacturing">
+        <picture>
+          <source media="(max-width: 1100px)" srcset="images/CAM-compact-light.svg" width="1564" height="388">
+          <img src="images/CAM-full-light.svg" width="1564" height="476" alt="Custom Aspect Manufacturing">
+        </picture>
         <span>Custom Aspect Manufacturing</span>
       </a>
       <nav aria-label="Main">
         <a href="#home" aria-current="location">Home</a>
         <a href="#concepts">Concepts</a>
+        <a href="#custom-prints">Custom prints</a>
         <a href="#about">About CAM</a>
       </nav>
       <span class="status micro">Design preview</span>
@@ -100,6 +122,26 @@
       <p class="note">These are design studies only. Fit is unverified and nothing shown is for sale.</p>
     </section>
 
+    <section id="custom-prints" aria-labelledby="custom-title">
+      <div class="wrap">
+        <h2 id="custom-title">Custom 3D printing</h2>
+        <p class="print-lead">Have a 3MF or STL file? Send us your design and tell us how you’ll use the part. We’ll review printability, materials and timing before quoting.</p>
+        <div class="print-options">
+          <div>
+            <h3>One-off print</h3>
+            <p>Need a single part for a project? Tell us the finished size, what it needs to fit and any color or material preferences.</p>
+            <a class="cta" href="mailto:drew@customaspectmfg.com?subject=CAM%20custom%20print%20inquiry%20%E2%80%94%20a%20one-off%20print&amp;body=Hi%20CAM%2C%0D%0A%0D%0AI%E2%80%99d%20like%20a%20quote%20for%20a%20one-off%20print.%0D%0A%0D%0APart%20name%20and%20intended%20use%3A%20%0D%0AQuantity%3A%201%0D%0AOverall%20dimensions%20and%20units%3A%20%0D%0ACritical%20fit%20or%20tolerances%3A%20%0D%0AMaterial%20and%20color%20preferences%3A%20%0D%0ATarget%20date%3A%20%0D%0AShipping%20ZIP%20or%20region%3A%20%0D%0A%0D%0AName%3A%20%0D%0A%0D%0ABefore%20sending%2C%20attach%20your%20.3mf%20or%20.stl%20file%20or%20include%20a%20private%20download%20link.%20Only%20share%20files%20you%20have%20permission%20to%20have%20printed.">Request a one-off quote</a>
+          </div>
+          <div>
+            <h3>Prototype &amp; production</h3>
+            <p>Start with a sample you can test. We’ll review changes together and confirm the final price, quantity and schedule. Production starts only after you approve the prototype and quote.</p>
+            <a class="cta" href="mailto:drew@customaspectmfg.com?subject=CAM%20custom%20print%20inquiry%20%E2%80%94%20a%20prototype%20and%20production%20run&amp;body=Hi%20CAM%2C%0D%0A%0D%0AI%E2%80%99d%20like%20a%20quote%20for%20a%20prototype%20and%20production%20run.%0D%0A%0D%0APart%20name%20and%20intended%20use%3A%20%0D%0APrototype%20quantity%3A%20%0D%0AEstimated%20production%20quantity%3A%20%0D%0AWhat%20the%20prototype%20needs%20to%20demonstrate%3A%20%0D%0AOverall%20dimensions%20and%20units%3A%20%0D%0ACritical%20fit%20or%20tolerances%3A%20%0D%0AMaterial%20and%20color%20preferences%3A%20%0D%0ATarget%20date%3A%20%0D%0AShipping%20ZIP%20or%20region%3A%20%0D%0A%0D%0AName%3A%20%0D%0A%0D%0ABefore%20sending%2C%20attach%20your%20.3mf%20or%20.stl%20file%20or%20include%20a%20private%20download%20link.%20Only%20share%20files%20you%20have%20permission%20to%20have%20printed.">Request a prototype quote</a>
+          </div>
+        </div>
+        <p class="print-note">Both options open an email draft. Attach your file or include a private download link before sending. Only share designs you have permission to have printed. You can also email <a href="mailto:drew@customaspectmfg.com">drew@customaspectmfg.com</a> directly.</p>
+      </div>
+    </section>
+
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap about-inner">
         <div>
@@ -122,6 +164,7 @@
   <footer>
     <div class="wrap footer-inner">
       <span>Custom Aspect Manufacturing</span>
+      <a href="https://customaspectmfg.github.io/3d-loadout-preview/">LOADOUT LAB</a>
       <a id="feedback" href="feedback.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Feedback (opens in a new tab)">Feedback</a>
       <a href="#home">Back to top <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
     </div>
